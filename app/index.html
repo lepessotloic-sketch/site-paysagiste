@@ -241,6 +241,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .onglets button{padding-left:4px;padding-right:4px;letter-spacing:.11em}
 }
 
+/* 28/11/2026 — LE LOGO VIVANT DANS L APP. Loic veut pouvoir montrer le reel
+   Prismatik depuis son telephone, y compris sur un chantier.
+   preload="none" : tant qu il n appuie pas sur lecture, le fichier de 4,1 Mo
+   n est PAS telecharge. C est la raison du <details> ferme : une balise video
+   visible, meme sans preload, pousse certains navigateurs a chercher la
+   premiere image. Ferme, il ne se passe rien du tout.
+   Le fichier n est volontairement PAS dans la liste de prechargement du
+   service worker : 4 Mo au premier lancement sur une 4G de chantier seraient
+   une regression pour tout le monde, y compris les soirs ou il ne montre
+   aucune video. */
+.filmTitre{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+  padding:13px 14px;font:600 14px var(--sans);color:var(--or-clair)}
+.filmTitre::-webkit-details-marker{display:none}
+.filmTitre b{flex:1;min-width:0;font-weight:600}
+.filmTitre small{display:block;margin-top:3px;font:400 12px var(--sans);
+  color:var(--faible);letter-spacing:0;text-transform:none}
+.filmTitre span{flex:none;font:500 12px var(--sans);color:var(--doux)}
+.film[open] .filmTitre span{color:var(--or)}
+.film video{display:block;width:100%;max-height:70vh;border-top:1px solid var(--trait);
+  background:#000}
+.filmNote{margin:0;padding:11px 14px;font:400 12.5px/1.5 var(--sans);color:var(--faible)}
+
 /* ---- la frise grecque, séparateur de Prismatik ---- */
 .frise{height:20px;background:var(--frise) repeat-x center/40px 20px;opacity:.55;margin:30px 0 26px}
 
@@ -747,6 +769,23 @@ p.titre-carte{margin:0 0 4px;font:600 15px/1.3 var(--romain);letter-spacing:.04e
   <section class="vue" id="v-outils" role="tabpanel" hidden>
     <h2 class="titre">Tout ce qui <em>s'ouvre.</em></h2>
     <p class="sous">Les devis, les démos et les fichiers restent sur le PC.</p>
+
+    <div class="etiquette">À montrer</div>
+    <!-- Ferme par defaut ET preload="none" : rien n est telecharge tant que
+         Loic n a pas appuye. Voir le commentaire du CSS .filmTitre. -->
+    <details class="carte film">
+      <summary class="filmTitre">
+        <b>Le logo vivant<small>Nova Paysages · la démo Prismatik · 45 s</small></b>
+        <span>Voir</span>
+      </summary>
+      <video src="video/logo-vivant-nova-paysages.mp4" preload="none" controls
+             playsinline poster="" width="720" height="1280"
+             aria-label="Le logo vivant de Nova Paysages, démonstration Prismatik"></video>
+      <p class="filmNote">Se télécharge au premier appui, pas avant. Une fois
+      vue avec du réseau, elle repart souvent du cache&nbsp;: à lancer une fois
+      avant de partir en clientèle.</p>
+    </details>
+
     <div class="frise" aria-hidden="true"></div>
     <div class="etiquette">Avis clients</div>
     <form class="carte avis-app" id="avisApp" novalidate>
@@ -964,7 +1003,7 @@ var SCRIPTS={
      '« Et vous repartez avec <strong>les vidéos</strong> : story pour Facebook, Instagram et WhatsApp, et carré pour vos publications. Les fichiers sont à vous, pour toujours. »',
      '« <strong>290 € en plus</strong> de la Signature. <strong>1 580 € au total</strong>, en une seule fois. »',
      TAIS_3],
-    regie:'Je ne la sors <strong>qu’après</strong> avoir senti que la Signature l’intéresse : avant, j’ajoute un prix à un prix. Le 2ᵉ lien la montre déjà.'},
+    regie:'Je ne la sors <strong>qu’après</strong> avoir senti que la Signature l’intéresse : avant, j’ajoute un prix à un prix. Le 2ᵉ lien la montre déjà. — Pour la <strong>montrer</strong> en face à face : onglet <strong>OUTILS</strong>, tout en haut, « Le logo vivant ».'},
    PHASE_3
   ]}
 };
