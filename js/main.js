@@ -986,8 +986,11 @@
 
        Depuis, deux situations bien distinctes :
 
-       - La case EST affichee et n est pas cochee -> on BLOQUE l envoi et on
-         le dit clairement. C est le client distrait : il lui suffit de cocher.
+       - La verification fonctionne mais n a pas abouti -> on BLOQUE l envoi
+         et on le dit clairement. Soit elle est encore en cours (elle se
+         valide seule en une a trois secondes pour un visiteur ordinaire),
+         soit elle attend un clic du visiteur. Dans les deux cas il peut s en
+         sortir : renvoyer suffit.
 
        - Le widget n a PAS pu s afficher du tout (bloqueur de publicite,
          antivirus, reseau d entreprise, panne chez Cloudflare) -> on envoie
@@ -1070,12 +1073,18 @@
       var libelle = bouton.textContent;
       bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
       jetonFrais(function (jeton, raison) {
-      /* 03/12/2026 : case affichee et non cochee = on n envoie pas, et on le
-         dit. Le visiteur reste sur son formulaire, tout est conserve. */
+      /* 03/12/2026 : la verification est en etat de marche mais n a pas
+         abouti = on n envoie pas, et on le dit. Le visiteur reste sur son
+         formulaire, tout est conserve.
+         ATTENTION au vocabulaire : Turnstile est en mode Managed. Pour un
+         visiteur juge non suspect il se valide TOUT SEUL, sans aucune case a
+         cocher (constate par Loic le 03/12 sur son propre site). Le message
+         ne doit donc pas promettre une case : il parle de la verification,
+         qui tantot se coche seule, tantot demande un clic. */
       if (raison === 'a-cocher') {
         bouton.disabled = false; bouton.textContent = libelle;
         if (echec) {
-          echec.innerHTML = 'Il manque une chose : cochez la case <b>\u00ab\u00a0V\u00e9rifiez que vous \u00eates humain\u00a0\u00bb</b> juste au-dessus, pour qu\u2019on sache que vous n\u2019\u00eates pas un robot. Renvoyez ensuite votre demande.';
+          echec.innerHTML = 'La <b>v\u00e9rification anti-robot</b> juste au-dessus n\u2019est pas encore pass\u00e9e au vert. Patientez un instant qu\u2019elle se termine \u2014 ou cochez-la si elle vous le demande \u2014 puis renvoyez votre demande.';
           echec.hidden = false;
         }
         try {
