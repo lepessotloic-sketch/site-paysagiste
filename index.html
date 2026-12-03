@@ -1014,7 +1014,7 @@
           <!-- refresh-expired / refresh-timeout : Turnstile refabrique le jeton tout seul.
                C'est deja son comportement par defaut ; ecrit ici pour que ce soit un choix
                et non un hasard. Un jeton ne vaut que 300 s, le formulaire a trois etapes. -->
-          <div class="cf-turnstile champ--large" id="verif" data-sitekey="0x4AAAAAAF8Fa2WBlUY8qKIa" data-theme="dark" data-refresh-expired="auto" data-refresh-timeout="auto"></div>
+          <div class="cf-turnstile champ--large" id="verif" data-sitekey="0x4AAAAAAF8Fa2WBlUY8qKIa" data-theme="dark" data-refresh-expired="auto" data-refresh-timeout="auto" data-error-callback="nvaVerifEnPanne"></div>
           <button class="bouton bouton--grand" type="submit" id="envoyer">Recevoir ma démo offerte</button>
           <p class="formulaire-note">Vos informations restent confidentielles. Réponse sous 24&nbsp;h, sans engagement. Démo offerte avant tout paiement.</p>
         </div>
@@ -1070,6 +1070,11 @@
 <script src="js/moteur-eclats.js?v=2067e40b" defer></script>
 <script src="js/monde.js?v=334f7d76" defer></script>
 <!-- Turnstile : verification anti-robot. Le script doit venir de cette URL exacte (doc Cloudflare). -->
+<!-- 03/12/2026 : Cloudflare previent ici quand la verification ne peut pas
+     fonctionner (domaine non autorise, reseau coupe, service en panne).
+     Doit etre defini AVANT le chargement de api.js. Sans ce drapeau, le
+     formulaire reclamerait une case que personne ne peut cocher. -->
+<script>window.nvaVerifEnPanne = function () { window.nvaVerifHS = true; };</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="js/main.js?v=merci1121" defer></script>
 </body>

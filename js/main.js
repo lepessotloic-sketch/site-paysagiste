@@ -931,6 +931,9 @@
     var WEBHOOK = 'https://n8n.srv1677224.hstgr.cloud/webhook/impact-nva-lead';
     var ORIGINE = 'site-impact-nva';
     var f = $('#formulaire'), merci = $('#merci'), echec = $('#echec'), bouton = $('#envoyer');
+    /* 03/12/2026 : on garde le texte d origine de #echec, parce que la case
+       anti-robot non cochee reutilise ce meme bloc pour parler au visiteur. */
+    var echecTexte = echec ? echec.innerHTML : '';
     var champ = function (id) { return $('#' + id); };
     champ('entreprise').addEventListener('input', function () { this.setAttribute('data-touche', '1'); });
 
@@ -974,31 +977,73 @@
       return champCache ? champCache.value : '';
     };
 
+    /* 03/12/2026 - la case anti-robot devient obligatoire QUAND ELLE EST LA.
+
+       Avant : sans jeton on envoyait quand meme, n8n ecartait la demande, et
+       le visiteur voyait tout de meme << Merci >>. Un client qui oubliait de
+       cocher la case etait donc traite comme un robot sans jamais le savoir,
+       et il attendait une demo qui ne venait pas.
+
+       Depuis, deux situations bien distinctes :
+
+       - La case EST affichee et n est pas cochee -> on BLOQUE l envoi et on
+         le dit clairement. C est le client distrait : il lui suffit de cocher.
+
+       - Le widget n a PAS pu s afficher du tout (bloqueur de publicite,
+         antivirus, reseau d entreprise, panne chez Cloudflare) -> on envoie
+         SANS jeton, exactement comme avant. n8n ecartera peut-etre la
+         demande, mais Loic recevra l alerte Telegram avec le nom et le
+         telephone, et pourra rappeler. Bloquer ici ferait perdre le prospect
+         en silence, sans que personne ne l apprenne : c est pire que tout.
+
+       Le deuxieme argument passe a la suite dit laquelle des deux. */
+    var widgetAffiche = function () {
+      try {
+        /* Turnstile n a pas pu se charger : bloqueur, antivirus, reseau. */
+        if (!window.turnstile || typeof window.turnstile.reset !== 'function') return false;
+        /* Cloudflare a signale une panne par data-error-callback (domaine non
+           autorise, service indisponible...). Mesure le 03/12/2026 : dans ce
+           cas la boite #verif garde quand meme sa hauteur CSS, donc regarder
+           sa taille ne prouve RIEN. Seul ce drapeau est fiable. */
+        if (window.nvaVerifHS) return false;
+        return !!document.querySelector('#verif');
+      } catch (e) { return false; }
+    };
+
     var jetonFrais = function (suite) {
       var rendu = false;
-      var rendre = function (j) { if (!rendu) { rendu = true; suite(j || ''); } };
+      var rendre = function (j, raison) { if (!rendu) { rendu = true; suite(j || '', raison); } };
 
       var dejaLa = lireJeton();
-      if (dejaLa) { rendre(dejaLa); return; }
+      if (dejaLa) { rendre(dejaLa, 'ok'); return; }
 
-      /* Pas de jeton : il a expire, ou le widget n a jamais abouti. On relance
-         la verification. Si Turnstile n est pas la, on part sans jeton. */
+      /* Widget absent ou jamais rendu : on part sans jeton, comme avant. */
+      if (!widgetAffiche()) { rendre('', 'indisponible'); return; }
+
+      /* La case est bien la, et pourtant pas de jeton : soit il a expire
+         (un jeton Turnstile ne vaut que 300 secondes), soit le visiteur ne l a
+         jamais cochee. On relance la verification et on laisse six secondes. */
       try {
-        if (!window.turnstile || typeof window.turnstile.reset !== 'function') { rendre(''); return; }
         window.turnstile.reset('#verif');
-      } catch (e) { rendre(''); return; }
+      } catch (e) { rendre('', 'indisponible'); return; }
 
       var debut = Date.now();
       var guet = setInterval(function () {
         var t = lireJeton();
-        if (t) { clearInterval(guet); rendre(t); }
-        else if (Date.now() - debut > 6000) { clearInterval(guet); rendre(''); }
+        if (t) { clearInterval(guet); rendre(t, 'ok'); }
+        else if (Date.now() - debut > 6000) {
+          clearInterval(guet);
+          /* Toujours rien au bout de six secondes : si la case est encore
+             affichee, c est au visiteur de la cocher. Si elle a disparu
+             entre-temps, on retombe dans le cas tolerant. */
+          rendre('', widgetAffiche() ? 'a-cocher' : 'indisponible');
+        }
       }, 250);
     };
     var propre = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
     f.addEventListener('submit', function (ev) {
-      ev.preventDefault(); echec.hidden = true;
+      ev.preventDefault(); echec.hidden = true; if (echec) echec.innerHTML = echecTexte;
       var bons = Object.keys(regles).map(controler);
       if (bons.indexOf(false) !== -1) { if (allerEtape) allerEtape(2, false); var premier = $('[aria-invalid=true]', f); if (premier) premier.focus(); return; }
 
@@ -1024,7 +1069,21 @@
       };
       var libelle = bouton.textContent;
       bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
-      jetonFrais(function (jeton) {
+      jetonFrais(function (jeton, raison) {
+      /* 03/12/2026 : case affichee et non cochee = on n envoie pas, et on le
+         dit. Le visiteur reste sur son formulaire, tout est conserve. */
+      if (raison === 'a-cocher') {
+        bouton.disabled = false; bouton.textContent = libelle;
+        if (echec) {
+          echec.innerHTML = 'Il manque une chose : cochez la case <b>\u00ab\u00a0V\u00e9rifiez que vous \u00eates humain\u00a0\u00bb</b> juste au-dessus, pour qu\u2019on sache que vous n\u2019\u00eates pas un robot. Renvoyez ensuite votre demande.';
+          echec.hidden = false;
+        }
+        try {
+          var boite = document.querySelector('#verif');
+          if (boite && boite.scrollIntoView) boite.scrollIntoView({ block: 'center' });
+        } catch (e) {}
+        return;
+      }
       data.verif = jeton;
       fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) {
