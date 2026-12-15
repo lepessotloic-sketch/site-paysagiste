@@ -222,7 +222,7 @@ p{color:var(--texte);text-wrap:pretty}
 .signe small{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--argent-doux)}
 .anime .mot{opacity:var(--o,1);transition:opacity .35s linear}
 /* la scène figée : les quatre chapitres se succèdent au même endroit pendant que les éclats flottent */
-.anime .histoire{height:470vh}
+.anime .histoire{height:329vh}
 .anime .histoire-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .anime .histoire-entete{position:absolute;z-index:2;left:max(var(--marge),calc((100vw - 1244px) / 2 + var(--marge)));top:clamp(88px,12vh,116px);max-width:none;margin:0;padding:0}
 .anime .plan{position:absolute;inset:0;max-width:none;margin:0;padding:clamp(130px,19vh,180px) max(var(--marge),calc((100vw - 1244px) / 2 + var(--marge))) clamp(64px,10vh,100px);display:flex;flex-direction:column;justify-content:center;opacity:var(--v,0);visibility:hidden;transform:translate3d(0,calc(var(--s,0) * 54px),0);will-change:opacity,transform}
@@ -289,7 +289,7 @@ p{color:var(--texte);text-wrap:pretty}
 .m2-essai input:focus{border-color:var(--or-clair);background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(231,204,134,.18)}
 .defiler{display:none}
 /* la scène, quand les effets sont actifs */
-.anime .recherche{height:340vh}
+.anime .recherche{height:238vh}
 .anime .recherche-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .anime .m1{position:absolute;inset:0}
 .anime .m1-bloc{transform:translate3d(0,calc(var(--a,0) * var(--lift,0px) * -1),0);will-change:transform}
@@ -738,8 +738,8 @@ body{background:none}
 .probleme-conclusion em{color:var(--texte-accent)}
 
 /* ---------- 4. L'histoire en trois mouvements ---------- */
-.anime .histoire{height:320vh}
-.anime .recherche{height:290vh}
+.anime .histoire{height:224vh}
+.anime .recherche{height:203vh}
 @media (min-width:861px){.anime .cas{height:125vh}}
 .plan-titre--declic{font-size:clamp(2.1rem,4.4vw,3.9rem);line-height:1.08}
 .plan-suite--fort{font-family:var(--serif);font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.3;color:var(--blanc)}
@@ -855,8 +855,8 @@ body{background:none}
 /* un rythme plus serré entre les sections */
 .bloc{padding:clamp(72px,11vh,120px) 0}
 .cas-intro{padding:clamp(72px,11vh,120px) 0 clamp(16px,3vh,36px)}
-.anime .histoire{height:300vh}
-.anime .recherche{height:270vh}
+.anime .histoire{height:210vh}
+.anime .recherche{height:189vh}
 
 /* 3. Le problème : le titre tient la gauche, les constats la droite, la conclusion traverse */
 .probleme .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(40px,6vw,110px);align-items:start}
@@ -1061,8 +1061,8 @@ body{background:none}
   .regard-conclusion,.methode{margin-top:var(--esp5)}
 }
 @media (max-width:560px){
-  .anime .histoire{height:250vh}
-  .anime .recherche{height:240vh}
+  .anime .histoire{height:175vh}
+  .anime .recherche{height:168vh}
   .courbe-txt{font-size:19px}
   .courbe-txt--nom{font-size:23px}
 }
@@ -1076,8 +1076,8 @@ body{background:none}
 .avis-note{padding:clamp(24px,4vh,44px) var(--marge);text-align:center;font-size:.9rem;line-height:1.6;color:var(--texte-discret)}
 .ecran-barre{height:auto;min-height:34px;padding:7px 14px}
 .plan-citation--compacte{line-height:1.3}
-.anime .histoire{height:220vh}
-.anime .recherche{height:230vh}
+.anime .histoire{height:154vh}
+.anime .recherche{height:161vh}
 .anime .store{height:240vh}
 
 @media (min-width:861px){
@@ -1089,8 +1089,8 @@ body{background:none}
   .bloc{padding:52px 0}
   .cas-intro{padding:52px 0 10px}
   .avis-note{padding-top:24px;padding-bottom:40px}
-  .anime .histoire{height:205vh}
-  .anime .recherche{height:205vh}
+  .anime .histoire{height:144vh}
+  .anime .recherche{height:144vh}
   .anime .store{height:220vh}
 }
 
@@ -1172,8 +1172,8 @@ body{background:none}
 /* moins de vide entre les parties, et des scènes plus courtes (environ 6 crans de molette chacune) */
 .bloc{padding:clamp(48px,7vh,80px) 0}
 .cas-intro{padding:clamp(48px,7vh,80px) 0 8px}
-.anime .histoire{height:180vh}
-.anime .recherche{height:190vh}
+.anime .histoire{height:126vh}
+.anime .recherche{height:133vh}
 .anime .store{height:200vh}
 /* les réalisations ne sont plus épinglées : chaque site arrive en montrant son haut de page */
 .anime .cas,.cas{height:auto}
@@ -1192,8 +1192,8 @@ body{background:none}
   .cas-intro{padding:40px 0 4px}
   .cas-pin,.anime .cas-pin{gap:22px;padding:28px var(--marge)}
   .avis{padding:16px 0 40px}
-  .anime .histoire{height:170vh}
-  .anime .recherche{height:175vh}
+  .anime .histoire{height:125vh}
+  .anime .recherche{height:125vh}
   .anime .store{height:190vh}
   .sceau{gap:10px}
   .sceau-mot{font-size:0;gap:5px}
