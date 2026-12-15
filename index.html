@@ -230,7 +230,7 @@
   window.__introJeton=1;setTimeout(function(){if(window.__introJeton===1)d.classList.remove('intro-en-cours');},12500);
 })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=29bb90ab">
+<link rel="stylesheet" href="css/site.css?v=2c8b6851">
 </head>
 <body>
 
@@ -861,6 +861,7 @@
 
 <!-- ============ 14. L'APPEL FINAL ============ -->
 <section class="contact" id="contact">
+  <canvas id="verreToile" aria-hidden="true"></canvas>
   <div class="cadre contact-grille">
     <div class="contact-texte">
       <h2>Révélons ce qui vous rend <em>impossible à confondre.</em></h2>
@@ -869,7 +870,7 @@
       <p class="contact-direct">Ou par e-mail&nbsp;: <a href="mailto:contact@impact-nva.fr">contact@impact-nva.fr</a></p>
     </div>
 
-    <div class="contact-boite">
+    <div class="contact-boite" id="carteVerre">
       <form class="formulaire" id="formulaire" novalidate>
         <ol class="parcours" id="parcours" aria-hidden="true">
           <li class="actif">Votre activité</li>
@@ -1035,5 +1036,26 @@
 <script>window.nvaVerifEnPanne = function () { window.nvaVerifHS = true; };</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="js/main.js?v=90c2cade" defer></script>
+<script type="module">
+/* La dalle de verre 3D derrière le formulaire. Sans WebGL, la carte garde son verre CSS. */
+(async () => {
+  try {
+    const t = document.createElement('canvas');
+    if (!(t.getContext('webgl2') || t.getContext('webgl'))) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { creerVerre } = await import('./js/verre.js?v=5d2236c8');
+    const m = getComputedStyle(document.documentElement).getPropertyValue('--marbre').trim().slice(4, -1).replace(/^["']|["']$/g, '');
+    await creerVerre({
+      section: document.getElementById('contact'),
+      canvas: document.getElementById('verreToile'),
+      carte: document.getElementById('carteVerre'),
+      marbre: m
+    });
+  } catch (e) {
+    document.body.classList.remove('has-glass-card');
+    console.warn('Verre 3D indisponible :', e);
+  }
+})();
+</script>
 </body>
 </html>
