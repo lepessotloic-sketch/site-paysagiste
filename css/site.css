@@ -1502,3 +1502,29 @@ body{background:none}
 .avis-merci{max-width:760px;margin:var(--esp3) auto 0;padding:var(--carte-pad);border:1px solid var(--bord-fort);border-radius:var(--r-carte);background:var(--carte-fond);text-align:center;font-family:var(--serif);font-size:1.3rem;color:var(--blanc)}
 @media (max-width:700px){.avis-form{grid-template-columns:1fr}.avis-form-bas .bouton{width:100%}}
 .avis-liste{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),460px));justify-content:center}
+
+/* ---------- Secteur : d'ou je travaille ---------- */
+.secteur-chapo{
+  max-width:52ch;margin-top:var(--esp3);
+  color:var(--texte-courant);font-size:var(--t-chapo);line-height:1.7
+}
+.secteur-liste{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--esp3);margin-top:clamp(36px,6vh,60px)
+}
+.secteur-liste li{
+  padding:var(--carte-pad);background:var(--carte-fond);
+  border:1px solid var(--bord);border-radius:var(--r-carte)
+}
+.secteur-liste b{
+  display:block;margin-bottom:var(--esp2);
+  font-family:var(--sans);font-size:var(--t-label);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--texte-accent)
+}
+.secteur-liste span{
+  display:block;font-family:var(--serif);font-size:var(--t-h3);
+  line-height:1.5;color:var(--texte-fort)
+}
+@media (max-width:860px){
+  .secteur-liste{grid-template-columns:1fr}
+}
