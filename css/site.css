@@ -1528,3 +1528,19 @@ body{background:none}
 @media (max-width:860px){
   .secteur-liste{grid-template-columns:1fr}
 }
+
+/* ---------- Accueil : le lieu, sous la ligne d'offre ---------- */
+.ouverture-lieu{
+  display:block;margin-top:.5em;
+  font-size:.92em;letter-spacing:.3em;
+  color:var(--or);opacity:.85
+}
+
+/* ---------- La demande de demo, entre le store et les offres ---------- */
+.relance-cadre{text-align:center}
+.relance-cadre h2{margin-inline:auto;max-width:22ch}
+.relance-texte{
+  max-width:48ch;margin:var(--esp3) auto 0;
+  color:var(--texte-courant);font-size:var(--t-chapo);line-height:1.7
+}
+.relance-cadre .bouton{margin-top:clamp(28px,4.5vh,44px)}
