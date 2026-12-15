@@ -230,7 +230,7 @@
   window.__introJeton=1;setTimeout(function(){if(window.__introJeton===1)d.classList.remove('intro-en-cours');},12500);
 })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=2c8b6851">
+<link rel="stylesheet" href="css/site.css?v=9c3ab370">
 </head>
 <body>
 
@@ -1036,6 +1036,29 @@
 <script>window.nvaVerifEnPanne = function () { window.nvaVerifHS = true; };</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="js/main.js?v=90c2cade" defer></script>
+<script>
+/* Relief des cartes : le reflet suit le pointeur, la carte s'incline légèrement. */
+(function(){
+  var cartes = document.querySelectorAll('.formule, .option, .ticket, .fiche');
+  for (var i = 0; i < cartes.length; i++) {
+    var el = cartes[i];
+    el.classList.add('relief');
+    // Le panneau de droite glisse déjà quand on change de formule : on ne l'incline pas.
+    if (!el.classList.contains('fiche')) el.classList.add('incline');
+    el.addEventListener('pointermove', function(e){
+      var r = this.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      this.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      this.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      this.style.setProperty('--tx', (x * 2 - 1).toFixed(3));
+      this.style.setProperty('--ty', (y * 2 - 1).toFixed(3));
+    });
+    el.addEventListener('pointerleave', function(){
+      this.style.setProperty('--tx', 0); this.style.setProperty('--ty', 0);
+    });
+  }
+})();
+</script>
 <script type="module">
 /* La dalle de verre 3D derrière le formulaire. Sans WebGL, la carte garde son verre CSS. */
 (async () => {
