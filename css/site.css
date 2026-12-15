@@ -1547,3 +1547,13 @@ body{background:none}
 
 /* ---------- Accueil : la ligne du metier ---------- */
 .ouverture-ligne{display:block;margin-top:.35em}
+
+/* ---------- Accueil : le nom de la maison ---------- */
+.ouverture-nom{
+  margin-top:clamp(10px,1.6vh,20px);
+  font-family:var(--sans);font-weight:500;
+  font-size:clamp(1.05rem,1.7vw,1.5rem);
+  letter-spacing:.34em;text-transform:uppercase;
+  color:var(--or)
+}
+.ouverture-nom + .ouverture-marque{margin-top:clamp(12px,1.8vh,22px)}
