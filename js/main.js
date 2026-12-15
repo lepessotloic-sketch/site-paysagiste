@@ -207,7 +207,7 @@
      4. La recherche : du métier au nom
      ------------------------------------------------------------ */
   var sceneRecherche = null;
-  try {
+  if ($('#recherche')) try {
     var hero = $('#recherche'), pin = $('#recherchePin'), m1 = $('#m1'), m2 = $('#m2'), bloc = $('#m1Bloc');
     var barre = $('#barre'), envoi = $('.barre-envoi', barre), fantome = $('#fantome'), fantomeBoite = $('#fantomeBoite');
     var aide = $('#barreAide'), lignes = $$('.res', hero), titres = $$('.res-t', hero);
