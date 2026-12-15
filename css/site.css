@@ -1557,3 +1557,30 @@ body{background:none}
   color:var(--or)
 }
 .ouverture-nom + .ouverture-marque{margin-top:clamp(12px,1.8vh,22px)}
+
+/* ---------- Le formulaire en verre, comme la carte Prismatik ---------- */
+.contact-boite{
+  border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)
+}
+.contact-boite .champ input,
+.contact-boite .champ select,
+.contact-boite .champ textarea,
+.contact-boite .case{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px)
+}
+.contact-boite .champ input:focus,
+.contact-boite .champ select:focus,
+.contact-boite .champ textarea:focus{
+  background:rgba(255,255,255,.1);
+  border-color:var(--or-clair)
+}
+.contact-boite .depot{background:rgba(255,255,255,.05)}
+.contact-boite .depot.survol,
+.contact-boite .depot:focus-within{background:rgba(201,162,75,.12)}
