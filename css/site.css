@@ -1544,3 +1544,6 @@ body{background:none}
   color:var(--texte-courant);font-size:var(--t-chapo);line-height:1.7
 }
 .relance-cadre .bouton{margin-top:clamp(28px,4.5vh,44px)}
+
+/* ---------- Accueil : la ligne du metier ---------- */
+.ouverture-ligne{display:block;margin-top:.35em}
