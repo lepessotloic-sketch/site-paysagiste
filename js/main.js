@@ -818,6 +818,9 @@
     var opt = $('#optPrismatik'), optBoite = $('#optionBoite');
     var tNom = $('#ticketNom'), tPrix = $('#ticketPrix'), tOpt = $('#ticketOption'), tTotal = $('#ticketTotal');
     var tAction = $('#ticketAction'), tNote = $('#ticketNote'), film = $('#filmPrismatik');
+    var tDirect = $('#ticketDirect');
+    /* Pose par majBoutique : recopie le choix dans le formulaire au moment du clic. */
+    var majFormulaire = null;
     var LIBELLES = { essentiel: 'Essentiel — 390€', prestige: 'Prestige — 690€', signature: 'Signature — 1 290€' };
     var somme = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; };
     var affiche = 1290, compteur = 0;
@@ -857,21 +860,30 @@
 
       tNom.textContent = fiche.getAttribute('data-nom'); tPrix.textContent = somme(prix); tOpt.hidden = !avec;
       compter(prix + (avec ? 290 : 0));
+      /* La démo passe devant le paiement : c'est la promesse de la page. */
       if (avec) {
-        tAction.textContent = 'Demander la Signature + Prismatik';
-        tAction.setAttribute('href', '#contact'); tAction.removeAttribute('target');
-        tNote.textContent = 'Pour cette formule, on échange d’abord quelques minutes. Vous recevez ensuite votre lien de paiement sécurisé.';
+        tAction.textContent = 'Recevoir ma démo Signature + Prismatik';
+        tNote.textContent = 'Pour cette formule, on échange d’abord quelques minutes. Votre lien de paiement arrive une fois la démo validée.';
       } else {
-        tAction.textContent = 'Commander ' + fiche.getAttribute('data-article');
-        tAction.setAttribute('href', fiche.getAttribute('data-lien')); tAction.setAttribute('target', '_blank');
-        tNote.textContent = 'Paiement sécurisé par Stripe. Aucun abonnement.';
+        tAction.textContent = 'Recevoir ma démo ' + fiche.getAttribute('data-demo');
+        tNote.textContent = 'La démo est offerte. Vous la voyez avant tout paiement.';
+      }
+      tAction.setAttribute('href', '#contact'); tAction.removeAttribute('target');
+      /* Le paiement direct reste accessible — sauf avec l'option, dont le lien Stripe ne porte pas les 290 €. */
+      if (tDirect) {
+        tDirect.setAttribute('href', fiche.getAttribute('data-lien'));
+        tDirect.textContent = 'Commander ' + fiche.getAttribute('data-article') + ' tout de suite';
+        if (tDirect.parentNode) tDirect.parentNode.hidden = avec;
       }
       /* le formulaire de contact reprend le choix fait ici */
-      if (source) {
-        if (window.__store) window.__store({ essentiel: 0, prestige: 100, signature: 200 }[choix]);
+      majFormulaire = function () {
         var offreChamp = $('#offre'), caseP = $('#casePrismatik');
         if (offreChamp) { offreChamp.value = LIBELLES[choix]; offreChamp.dispatchEvent(new Event('change')); }
         if (caseP) caseP.checked = avec && choix === 'signature';
+      };
+      if (source) {
+        if (window.__store) window.__store({ essentiel: 0, prestige: 100, signature: 200 }[choix]);
+        majFormulaire();
       }
       if (film) {
         try { if (avec) { var r = film.play(); if (r && r.catch) r.catch(function () {}); } else film.pause(); } catch (e) {}
@@ -879,6 +891,8 @@
     };
     radios.forEach(function (r) { r.addEventListener('change', function () { majBoutique('formule'); }); });
     opt.addEventListener('change', function () { majBoutique('option'); });
+    /* Le visiteur peut n'avoir touche a rien : le formulaire doit quand meme recevoir le choix affiche. */
+    tAction.addEventListener('click', function () { if (majFormulaire) majFormulaire(); });
     if (film) film.addEventListener('timeupdate', function () { if (film.currentTime > 0.05) film.parentNode.classList.add('joue'); });
     majBoutique(null);
   } catch (e) {}

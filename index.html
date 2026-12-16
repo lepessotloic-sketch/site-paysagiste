@@ -230,7 +230,7 @@
   window.__introJeton=1;setTimeout(function(){if(window.__introJeton===1)d.classList.remove('intro-en-cours');},12500);
 })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=9c3ab370">
+<link rel="stylesheet" href="css/site.css?v=30e78efd">
 </head>
 <body>
 
@@ -480,14 +480,15 @@
           <p class="ticket-total"><span>Total, payé une seule fois</span><strong class="or-vif" id="ticketTotal" aria-live="polite">1&nbsp;290&nbsp;€</strong></p>
           <a class="bouton bouton--contour" href="/exemple-signature/" target="_blank" rel="noopener">Voir un site Signature</a>
           <p class="ticket-note">La démo Nova Paysages, un vrai site Signature.</p>
-          <a class="bouton bouton--grand" id="ticketAction" href="https://buy.stripe.com/14AdR88Z13h7eJZb8jbo404" target="_blank" rel="noopener">Commander la Signature</a>
-          <p class="ticket-note" id="ticketNote">Paiement sécurisé par Stripe. Aucun abonnement.</p>
+          <a class="bouton bouton--grand" id="ticketAction" href="#contact">Recevoir ma démo de la Signature</a>
+          <p class="ticket-note" id="ticketNote">La démo est offerte. Vous la voyez avant tout paiement.</p>
           <p class="ticket-conseil">Vous hésitez&nbsp;? <a href="#contact">On choisit ensemble</a>, c'est offert.</p>
+          <p class="ticket-direct">Déjà décidé&nbsp;? <a id="ticketDirect" href="https://buy.stripe.com/14AdR88Z13h7eJZb8jbo404" target="_blank" rel="noopener">Commander la Signature tout de suite</a></p>
         </div>
       </div>
 
       <div class="vitrine" id="vitrine">
-        <article class="fiche" data-fiche="essentiel" data-nom="Essentiel" data-article="l'Essentiel" data-prix="390" data-lien="https://buy.stripe.com/3cI8wO6QT6tj0T93FRbo401">
+        <article class="fiche" data-fiche="essentiel" data-nom="Essentiel" data-article="l'Essentiel" data-demo="de l'Essentiel" data-prix="390" data-lien="https://buy.stripe.com/3cI8wO6QT6tj0T93FRbo401">
           <h3>Essentiel</h3>
           <p class="offre-pour">Être présent. Vous n'avez pas encore de vrai site&nbsp;: votre savoir-faire mérite d'être visible.</p>
           <p class="prix">390&nbsp;€ <small>paiement unique</small></p>
@@ -500,12 +501,12 @@
             <li>Démo offerte sous 24&nbsp;h, en ligne 48&nbsp;h ouvrées après paiement</li>
           </ul>
           <p class="fiche-liens">
-            <a class="bouton bouton--foret fiche-achat" href="https://buy.stripe.com/3cI8wO6QT6tj0T93FRbo401" target="_blank" rel="noopener">Je veux l'Essentiel</a>
+            <a class="bouton bouton--foret fiche-achat" href="#contact">Recevoir ma démo de l'Essentiel</a>
             <a class="lien-fleche" href="https://essentiel.impact-nva.fr" target="_blank" rel="noopener">Voir un site Essentiel en vrai <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </p>
         </article>
 
-        <article class="fiche" data-fiche="prestige" data-nom="Prestige" data-article="le Prestige" data-prix="690" data-lien="https://buy.stripe.com/14A9AS1wz2d36dtgsDbo405">
+        <article class="fiche" data-fiche="prestige" data-nom="Prestige" data-article="le Prestige" data-demo="du Prestige" data-prix="690" data-lien="https://buy.stripe.com/14A9AS1wz2d36dtgsDbo405">
           <h3>Prestige</h3>
           <p class="offre-pour">Être valorisé. Votre site existe, mais il a vieilli&nbsp;: votre image doit être à la hauteur de votre travail.</p>
           <p class="prix">690&nbsp;€ <small>paiement unique</small></p>
@@ -518,12 +519,12 @@
             <li>Démo offerte sous 24&nbsp;h, en ligne 48&nbsp;h ouvrées après paiement</li>
           </ul>
           <p class="fiche-liens">
-            <a class="bouton bouton--foret fiche-achat" href="https://buy.stripe.com/14A9AS1wz2d36dtgsDbo405" target="_blank" rel="noopener">Je veux le Prestige</a>
+            <a class="bouton bouton--foret fiche-achat" href="#contact">Recevoir ma démo du Prestige</a>
             <a class="lien-fleche" href="https://prestige.impact-nva.fr" target="_blank" rel="noopener">Voir un site Prestige en vrai <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </p>
         </article>
 
-        <article class="fiche actif" data-fiche="signature" data-nom="Signature" data-article="la Signature" data-prix="1290" data-lien="https://buy.stripe.com/14AdR88Z13h7eJZb8jbo404">
+        <article class="fiche actif" data-fiche="signature" data-nom="Signature" data-article="la Signature" data-demo="de la Signature" data-prix="1290" data-lien="https://buy.stripe.com/14AdR88Z13h7eJZb8jbo404">
           <h3>Signature</h3>
           <p class="offre-pour">Être unique. Votre entreprise est unique&nbsp;: votre site doit l'être aussi.</p>
           <p class="prix">1&nbsp;290&nbsp;€ <small>paiement unique</small></p>
@@ -536,7 +537,7 @@
             <li>Suivi 12 mois inclus, livraison généralement en 48 à 96&nbsp;h selon la complexité</li>
           </ul>
           <p class="fiche-liens">
-            <a class="bouton fiche-achat" href="https://buy.stripe.com/14AdR88Z13h7eJZb8jbo404" target="_blank" rel="noopener">Je veux la Signature</a>
+            <a class="bouton fiche-achat" href="#contact">Recevoir ma démo de la Signature</a>
             <span class="fiche-ici">Vous y êtes&nbsp;: ce site est la Signature.</span>
           </p>
         </article>
@@ -1035,7 +1036,7 @@
      formulaire reclamerait une case que personne ne peut cocher. -->
 <script>window.nvaVerifEnPanne = function () { window.nvaVerifHS = true; };</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="js/main.js?v=90c2cade" defer></script>
+<script src="js/main.js?v=e7dc2d51" defer></script>
 <script>
 /* Relief des cartes : le reflet suit le pointeur, la carte s'incline légèrement. */
 (function(){

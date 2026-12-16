@@ -486,6 +486,10 @@ p{color:var(--texte);text-wrap:pretty}
 .ticket-note,.ticket-conseil{margin-top:12px;font-size:.9rem}
 .ticket-conseil{margin-top:4px}
 .ticket-conseil a{color:var(--or-clair)}
+/* Le paiement direct, pour qui est deja decide : present, mais jamais devant la demo. */
+.ticket-direct{margin-top:16px;padding-top:13px;border-top:1px solid var(--trait-doux);font-size:.82rem;line-height:1.5;color:var(--argent-doux)}
+.ticket-direct a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.25);transition:color .25s,text-decoration-color .25s}
+.ticket-direct a:hover,.ticket-direct a:focus-visible{color:var(--or-clair);text-decoration-color:var(--or-clair)}
 .apres{margin-top:clamp(50px,8vh,90px);padding:clamp(24px,3.6vw,44px);border:1px solid var(--trait-doux);border-radius:6px}
 .apres > p{max-width:70ch;margin-top:.8rem}
 .apres dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 48px;margin-top:1.6rem}
