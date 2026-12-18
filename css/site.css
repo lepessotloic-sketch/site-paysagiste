@@ -1456,6 +1456,10 @@ body{background:none}
   .nav{gap:10px;padding-left:16px;padding-right:16px}
   .nav .nav-action::before{top:3px;left:3px;width:6px;height:6px}
   .nav-action,.nav .bouton--petit.nav-action{white-space:normal;max-width:92px;min-height:40px;padding:3px .7em;font-size:.66rem;line-height:1.2;letter-spacing:.06em;text-align:center}
+  /* Retour de Loic (18/12) : « Recevoir ma demo offerte » tenait sur TROIS lignes au telephone.
+     Le reglage du 15/10 visait « Reveler ma signature », deux mots plus court. Sur petit ecran
+     le bouton dit donc « Recevoir ma demo » ; le texte entier reste sur les grands ecrans. */
+  .nav-action__fin{display:none}
 }
 @media (min-width:421px) and (max-width:560px){.nav-action,.nav .bouton--petit.nav-action{font-size:.69rem;letter-spacing:.05em}}
 /* Retour de Loïc (15/10) : la ligne de prix nomme Prismatik, en vert argent, avant « l'option de la Signature » */
