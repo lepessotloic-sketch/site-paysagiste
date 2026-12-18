@@ -819,6 +819,19 @@
     var tNom = $('#ticketNom'), tPrix = $('#ticketPrix'), tOpt = $('#ticketOption'), tTotal = $('#ticketTotal');
     var tAction = $('#ticketAction'), tNote = $('#ticketNote'), film = $('#filmPrismatik');
     var tDirect = $('#ticketDirect');
+    /* Sur telephone, la promesse de chaque offre s'affiche dans son propre encadre :
+       on recopie la liste de la fiche (une seule source : la fiche) dans l'encadre de la formule. */
+    fiches.forEach(function (f) {
+      var r = radios.filter(function (x) { return x.value === f.getAttribute('data-fiche'); })[0];
+      var liste = $('.coches', f);
+      if (!r || !liste) return;
+      var bloc = document.createElement('span');
+      bloc.className = 'formule-promesse';
+      bloc.appendChild(liste.cloneNode(true));
+      var lien = $('.lien-fleche, .fiche-ici', f);
+      if (lien) bloc.appendChild(lien.cloneNode(true));
+      r.parentNode.appendChild(bloc);
+    });
     /* Pose par majBoutique : recopie le choix dans le formulaire au moment du clic. */
     var majFormulaire = null;
     var LIBELLES = { essentiel: 'Essentiel — 390€', prestige: 'Prestige — 690€', signature: 'Signature — 1 290€' };
