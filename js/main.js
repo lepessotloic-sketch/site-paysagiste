@@ -1072,14 +1072,26 @@
     };
     var propre = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
+    /* ---------- Piege temporel ----------
+       L'heure a laquelle le formulaire s'est affiche. Un robot remplit et
+       envoie en moins d'une seconde ; un vrai visiteur met plusieurs secondes
+       rien qu'a lire les libelles, et ici il doit en plus passer de l'etape 1
+       a l'etape 2. En dessous du seuil on affiche le merci habituel et on
+       n'envoie RIEN, exactement comme pour le champ piege : le robot ne sait
+       pas qu'il a ete vu, donc il ne reessaie pas autrement. */
+    var SEUIL_MS = 3000;
+    var affiche = Date.now();
+
     f.addEventListener('submit', function (ev) {
       ev.preventDefault(); echec.hidden = true; if (echec) echec.innerHTML = echecTexte;
       var bons = Object.keys(regles).map(controler);
       if (bons.indexOf(false) !== -1) { if (allerEtape) allerEtape(2, false); var premier = $('[aria-invalid=true]', f); if (premier) premier.focus(); return; }
 
       var prenom = propre((champ('nom').value || '').trim().replace(/\s+/g, ' '));
-      /* champ piège rempli = robot : on n'envoie rien, sans le prévenir */
-      if (champ('societe').value.trim() !== '') { afficherMerci('Merci ' + prenom + ' ! Votre demande est bien reçue.'); return; }
+      /* Les deux pieges, traites exactement pareil : champ piege rempli, ou
+         envoi plus rapide qu'un humain = robot. On affiche le merci habituel
+         et on n'envoie rien, sans le prevenir. */
+      if (champ('societe').value.trim() !== '' || (Date.now() - affiche) < SEUIL_MS) { afficherMerci('Merci ' + prenom + ' ! Votre demande est bien reçue.'); return; }
 
       var entreprise = champ('entreprise').value.trim(), message = champ('msg').value.trim();
       var avecPrismatik = !!(champ('casePrismatik') && champ('casePrismatik').checked);
@@ -1095,7 +1107,11 @@
         demo: !!(champ('demo') && champ('demo').checked),
         entreprise: entreprise,
         /* Rempli juste avant l envoi par jetonFrais, jamais a l etape 1. */
-        verif: ''
+        verif: '',
+        /* Combien de temps le formulaire est reste ouvert, pour que n8n
+           puisse recaler aussi les envois trop rapides qui ne passent pas
+           par cette page. */
+        delai_ms: Date.now() - affiche
       };
       var libelle = bouton.textContent;
       bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
