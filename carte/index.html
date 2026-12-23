@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loïc — Impact-NVA</title>
+<meta name="description" content="Sites internet pour artisans et indépendants. Propriétaire de ton site, pas locataire.">
+<!-- Fiche de la carte de visite (NFC et QR code) : faite pour la visite, pas pour Google -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050b08">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Impact-NVA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Loïc — Impact-NVA">
+<meta property="og:description" content="Sites internet pour artisans et indépendants. Propriétaire de ton site, pas locataire.">
+<meta property="og:url" content="https://impact-nva.fr/carte/">
+<meta property="og:image" content="https://impact-nva.fr/og-signature.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le logo IM d'Impact-NVA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loïc — Impact-NVA">
+<meta name="twitter:description" content="Sites internet pour artisans et indépendants. Propriétaire de ton site, pas locataire.">
+<meta name="twitter:image" content="https://impact-nva.fr/og-signature.jpg">
+<link rel="preload" href="im.webp" as="image" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Couleurs : celles de la Signature (css/site.css, :root), sans en ajouter une seule */
+:root{
+  --nuit:#050b08;--v900:#08130d;--v800:#0d2118;--v700:#123024;
+  --or:#c9a24b;--or-clair:#e7cc86;--or-fonce:#8a6c2c;--jade:#57b183;--jade-clair:#8fe0b3;
+  --blanc:#f6f3ec;--texte:rgba(246,243,236,.76);--fort:rgba(246,243,236,.92);
+  --trait:rgba(201,162,75,.24);--trait-doux:rgba(255,255,255,.09);
+  --bouton-or:linear-gradient(135deg,#f0da9e,#c9a24b 55%,#a07f36);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--nuit)}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--blanc);font-family:var(--sans);font-weight:400;font-size:1.06rem;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 70% at 50% -10%,var(--v700),var(--v900) 55%,var(--nuit))}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--or-clair);outline-offset:3px}
+.fiche{width:100%;max-width:440px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:128px;height:auto;margin-bottom:10px}
+h1{margin:0;font-family:var(--serif);font-weight:600;font-size:2.6rem;line-height:1.05;letter-spacing:.01em;color:var(--or-clair)}
+.qui{margin:8px 0 0;font-size:.82rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--jade-clair)}
+.phrase{margin:20px 0 26px;font-size:1.12rem;color:var(--fort);max-width:22em}
+.phrase strong{display:block;font-weight:500;color:var(--blanc)}
+.boutons{width:100%;display:grid;gap:12px}
+.bouton{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:14px 18px;border-radius:12px;font-weight:500;font-size:1.08rem;letter-spacing:.01em;
+  border:1.5px solid var(--or);background:var(--v800);color:var(--blanc);cursor:pointer;transition:transform .15s,background-color .2s}
+.bouton:active{transform:scale(.98)}
+.bouton svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bouton--or{min-height:68px;font-size:1.18rem;border:0;background:var(--bouton-or);color:var(--nuit);box-shadow:0 10px 30px -12px var(--or)}
+.bouton--or svg{stroke-width:2.1}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trio .bouton{flex-direction:column;gap:6px;min-height:84px;padding:12px 6px;font-size:.98rem}
+.trio .bouton svg{width:26px;height:26px;stroke:var(--or-clair)}
+.bouton--jade{border-color:var(--jade-clair);color:var(--jade-clair);background:var(--v900)}
+.liens{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.lien{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;color:var(--or-clair);font-weight:500;border-bottom:1px solid var(--trait)}
+.lien svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.partager{margin-top:18px;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--trait-doux);background:transparent;color:var(--texte);display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.partager svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pied{margin-top:28px;font-size:.8rem;color:var(--texte)}
+</style>
+</head>
+<body>
+<main class="fiche">
+  <img class="logo" src="im.webp" alt="Logo IM Impact-NVA" width="360" height="313" decoding="async" fetchpriority="high">
+  <h1>Impact-NVA</h1>
+  <p class="qui">Loïc — fondateur</p>
+  <p class="phrase"><strong>Sites internet pour artisans et indépendants.</strong> Propriétaire de ton site, pas locataire.</p>
+
+  <div class="boutons">
+    <a class="bouton bouton--or" href="loic-impact-nva.vcf" download="Loic-Impact-NVA.vcf" type="text/vcard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Enregistrer mon contact
+    </a>
+
+    <div class="trio">
+      <a class="bouton" href="tel:+33677060647">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+        Appeler
+      </a>
+      <a class="bouton" href="https://wa.me/33677060647?text=Bonjour%20Loic%2C%20je%20vous%20ai%20rencontr%C3%A9%20et%20je%20veux%20en%20savoir%20plus%20sur%20un%20site%20pour%20mon%20entreprise." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5 5 15.8A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9.1 8.7c.3-.1.6 0 .8.3l.6 1.1c.2.3.1.6-.1.8l-.5.5a4.6 4.6 0 0 0 2.2 2.2l.5-.5c.2-.2.5-.3.8-.1l1.1.6c.3.2.4.5.3.8-.2.7-.9 1.2-1.7 1.1a6.9 6.9 0 0 1-5.5-5.5c-.1-.8.4-1.5 1.5-1.3z"/></svg>
+        WhatsApp
+      </a>
+      <a class="bouton" href="mailto:contact@impact-nva.fr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        E-mail
+      </a>
+    </div>
+
+    <a class="bouton bouton--jade" href="/#contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.4L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.6z"/></svg>
+      Demander ma démo gratuite
+    </a>
+  </div>
+
+  <nav class="liens" aria-label="Plus d'Impact-NVA">
+    <a class="lien" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      Voir le site
+    </a>
+    <a class="lien" href="https://www.instagram.com/impactnva/" target="_blank" rel="noopener" aria-label="Instagram @impactnva">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+      @impactnva
+    </a>
+  </nav>
+
+  <button class="partager" id="partager" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+    Partager cette fiche
+  </button>
+
+  <p class="pied">impact-nva.fr</p>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('partager');
+  if(!navigator.share)return;
+  b.hidden=false;
+  b.addEventListener('click',function(){
+    navigator.share({title:'Loïc — Impact-NVA',text:'Sites internet pour artisans et indépendants.',url:'https://impact-nva.fr/carte/'}).catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>
