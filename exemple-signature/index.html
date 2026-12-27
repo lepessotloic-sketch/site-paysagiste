@@ -33,6 +33,9 @@
   gtag('config', 'G-XXXXXXXXXX');
 </script>
 
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="modulepreload" href="./logo-vivant.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -304,6 +307,23 @@ footer{padding:80px 0 40px;border-top:1px solid rgba(255,255,255,.08);background
   .foot-grid{grid-template-columns:1fr;gap:34px}
   .ba-slider{aspect-ratio:4/5}
 }
+
+/* ===== Prismatik : le logo de Nova Paysages s'assemble en 3D a l'ouverture ===== */
+#prismatikCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;display:none;pointer-events:none}
+#prismatikCanvas.vivant{display:block}
+#introLogoImg.cache{visibility:hidden}
+#intro.prismatik-vivant .intro-glint{display:none}
+/* L'ouverture patiente que la 3D soit prete (2,5 s au plus), sinon elle demarrerait sans elle. */
+#intro.attente,#intro.attente>*{animation-play-state:paused}
+#intro.fini{display:none!important}
+/* Revoir : on rejoue le logo seul, pas toute l'ouverture cinematique. */
+#intro.rejeu{animation:none!important;opacity:1!important;background:#020403}
+#intro.rejeu>*{animation:none!important}
+#intro.rejeu .intro-sky,#intro.rejeu .intro-stars,#intro.rejeu .intro-rays,#intro.rejeu .intro-flash,
+#intro.rejeu .intro-ring,#intro.rejeu .intro-spark,#intro.rejeu .intro-burst,#intro.rejeu .intro-glint{display:none}
+#intro.rejeu .intro-logo{opacity:1;transform:none;filter:none}
+#intro.rejeu .intro-underline,#intro.rejeu .intro-line{opacity:0}
+#intro.rejeu .intro-skip{opacity:1}
 /* ===== Le bandeau de demonstration ===== */
 /* Il etait decrit dans un attribut style=, qu'aucune media query ne peut corriger.
    Mesure sur le site en ligne le 26/12, a 440 px de large : le bandeau lui-meme ne
@@ -320,15 +340,15 @@ footer{padding:80px 0 40px;border-top:1px solid rgba(255,255,255,.08);background
 /* La page entiere descend sous le bandeau : decaler le seul menu le posait sur le titre. */
 body{padding-top:var(--bandeau,0px)}
 nav{top:var(--bandeau,0px)}
-.demo-switch{display:inline-flex;align-items:center;border:1px solid rgba(201,162,75,.45);border-radius:999px;overflow:hidden}
-.demo-switch>*{padding:3px 10px;font:inherit;font-size:.92em;text-decoration:none;color:#e7cc86;background:none;border:none;line-height:1.5}
-.demo-switch>.actif{background:#e7cc86;color:#0a1913}
+.demo-revoir{padding:3px 10px;font:inherit;font-size:.92em;color:#e7cc86;background:none;
+  border:1px solid rgba(201,162,75,.45);border-radius:999px;cursor:pointer;line-height:1.5}
+.demo-revoir:hover{background:rgba(201,162,75,.15)}
 </style>
 </head>
 <body>
 <div class="demo-banner" role="note">
-  <span>Exemple de site Signature — réalisé par <span class="marque">Impact-NVA</span> pour Nova Paysages</span>
-  <span class="demo-switch"><span class="actif" aria-current="page">Sans Prismatik</span><a href="../exemple-signature-prismatik/">Avec Prismatik</a></span>
+  <span>Exemple de site Signature <b style="color:#fff;font-weight:600">+ option Prismatik</b> — réalisé par <span class="marque">Impact-NVA</span> pour Nova Paysages</span>
+  <button type="button" class="demo-revoir" id="revoirPrismatik">↻ Revoir</button>
   <a href="https://impact-nva.fr">Revenir à <span class="marque">Impact-NVA</span></a>
 </div>
 <div class="grain"></div>
@@ -342,9 +362,10 @@ nav{top:var(--bandeau,0px)}
   <div class="intro-ring r2"></div>
   <div class="intro-spark"></div>
   <div class="intro-burst" id="introBurst"></div>
+  <canvas id="prismatikCanvas" aria-hidden="true"></canvas>
   <div class="intro-logo">
     <div class="intro-glint"></div>
-    <img src="logo-nova-paysages.png" alt="Nova Paysages" />
+    <img id="introLogoImg" src="logo-nova-paysages.png" alt="Nova Paysages" />
   </div>
   <div class="intro-underline"></div>
   <div class="intro-line">Un jardin qui vous ressemble, toute l'année</div>
@@ -563,7 +584,7 @@ nav{top:var(--bandeau,0px)}
 </footer>
 
 <script>
-// Le bandeau de demonstration est hors du flux : on mesure sa hauteur pour en descendre le menu.
+// Le bandeau de demonstration est hors du flux : on mesure sa hauteur pour en descendre la page.
 (function(){
   const bandeau=document.querySelector('.demo-banner');if(!bandeau)return;
   const poser=()=>document.documentElement.style.setProperty('--bandeau',bandeau.offsetHeight+'px');
@@ -591,10 +612,25 @@ nav{top:var(--bandeau,0px)}
     }
   }
   document.body.classList.add('intro-lock');
-  const end=()=>{document.body.classList.remove('intro-lock');intro.remove()};
-  const skip=()=>{intro.classList.add('skip');document.body.classList.remove('intro-lock');setTimeout(()=>intro.remove(),600)};
-  document.getElementById('introSkip').addEventListener('click',skip);
-  setTimeout(end,10800);
+  // Prismatik : l'ouverture patiente que le logo 3D soit pret, et se cache au lieu de se
+  // supprimer, pour pouvoir etre revue. Sans JavaScript, rien de ceci ne s'applique.
+  intro.classList.add('attente');
+  let tRejeu=0,lance=false;
+  const cacher=()=>{intro.classList.add('fini');intro.classList.remove('rejeu');if(window.__lv&&window.__lv.pause)window.__lv.pause(true)};
+  const end=()=>{document.body.classList.remove('intro-lock');cacher()};
+  const skip=()=>{intro.classList.add('skip');document.body.classList.remove('intro-lock');clearTimeout(tRejeu);setTimeout(cacher,600)};
+  const lancer=()=>{if(!lance){lance=true;intro.classList.remove('attente');window.__introT0=performance.now();setTimeout(end,10800);}return window.__introT0};
+  window.__lancerIntro=lancer;
+  setTimeout(lancer,2500);
+  document.getElementById('introSkip').addEventListener('click',()=>{lancer();skip()});
+  window.__revoirLogo=()=>{
+    if(!window.__lv||!window.__lv.rejouer)return false;
+    intro.classList.remove('fini','skip','attente');intro.classList.add('rejeu');
+    document.body.classList.add('intro-lock');
+    window.__lv.pause(false);window.__lv.rejouer();
+    clearTimeout(tRejeu);tRejeu=setTimeout(()=>{document.body.classList.remove('intro-lock');cacher()},7200);
+    return true;
+  };
 })();
 
 const nav=document.getElementById('nav');
@@ -636,6 +672,71 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
   document.getElementById('contactForm').style.display='none';
   document.getElementById('formSuccess').classList.add('show');
 });
+</script>
+<script type="module">
+/* Prismatik — le logo de Nova Paysages s'assemble en 3D a l'ouverture du site.
+   Moteur : logo-vivant.js, la copie deja en ligne dans /votre-logo/ (identique a l'octet).
+   Garde-fous du moteur : l'image fixe reste affichee tant que la 3D n'a pas rendu, et elle
+   revient d'elle-meme si WebGL manque ou si l'appareil est trop lent. */
+import { creerLogoVivant } from './logo-vivant.js';
+const intro = document.getElementById('intro');
+const toile = document.getElementById('prismatikCanvas');
+const image = document.getElementById('introLogoImg');
+const bouton = document.getElementById('revoirPrismatik');
+if (bouton) bouton.hidden = true;
+if (intro && toile && image) {
+  /* Part de l'image occupee par le dessin du logo : la 3D ne rend que ce dessin,
+     l'image fixe rend aussi ses marges vides. Connue apres l'analyse du moteur. */
+  let part = { h: 1 };
+  /* Mesure SANS transformation : a cet instant l'ouverture applique scale(.35) au logo,
+     et getBoundingClientRect renverrait la boite transformee, donc un logo trois fois trop petit.
+     Les marges du moteur reculent la camera : haut == bas recule sans decaler,
+     et bas - haut remonte le logo de (bas - haut) / 2 pixels. */
+  const place = () => {
+    const H = intro.clientHeight || 1, cadre = image.parentElement;
+    const cible = Math.max(1, image.offsetHeight * part.h);
+    const hausse = H / 2 - (cadre.offsetTop + cadre.offsetHeight / 2);
+    const somme = Math.max(0, H - 1.3 * cible);
+    return { haut: Math.max(0, somme / 2 - hausse), bas: Math.max(0, somme / 2 + hausse) };
+  };
+  if (!image.complete) await new Promise(fini => {
+    const ok = () => fini();
+    image.addEventListener('load', ok, { once: true });
+    image.addEventListener('error', ok, { once: true });
+    setTimeout(ok, 2000);
+  });
+  const marges = place();
+  let lv = null;
+  try {
+    lv = window.__lv = await creerLogoVivant({
+      canvas: toile, image, src: image.currentSrc || image.src,
+      eclats: 60, zone: [0.06, 0.58, 0.94, 0.84], marges, auto: false,
+      surPret: () => intro.classList.add('prismatik-vivant'),
+      /* Repli (pas de WebGL, ou appareil trop lent) : l'image fixe reprend la main,
+         et le bouton Revoir disparait puisqu'il n'y a plus rien a revoir. */
+      surRepli: () => { intro.classList.remove('prismatik-vivant'); if (bouton) bouton.hidden = true; }
+    });
+  } catch (e) { lv = null; }
+  const info = lv && lv.info;
+  if (info && lv.cadre) {
+    /* On fige la proportion du logo : sans cela, tant que l'image n'est pas chargee son cadre
+       ne fait que la hauteur du texte de remplacement (27 px mesures), et le logo 3D est
+       calcule a partir d'une boite fausse. Les dimensions viennent de l'analyse du moteur. */
+    image.style.aspectRatio = info.W + ' / ' + info.H;
+    part = { h: (info.boite[3] - info.boite[1]) / info.H };
+    Object.assign(marges, place());
+    lv.cadre();
+  }
+  const t0 = window.__lancerIntro ? window.__lancerIntro() : performance.now();
+  if (lv && lv.etat !== 'image') {
+    addEventListener('resize', () => { Object.assign(marges, place()); lv.cadre(); });
+    setTimeout(() => { lv.rejouer(); lv.pause(false); }, Math.max(0, 3400 - (performance.now() - t0)));
+    if (bouton) {
+      bouton.hidden = false;
+      bouton.addEventListener('click', () => window.__revoirLogo && window.__revoirLogo());
+    }
+  }
+}
 </script>
 </body>
 </html>
